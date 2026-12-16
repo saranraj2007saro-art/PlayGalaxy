@@ -1,12 +1,20 @@
 package com.playgalaxy.gameservice.dto;
 
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+@Document(collection="games")
 public class Game {
+    @Id
     int gameId;
     String gameName;
     String desc;
     int ratings;
     int capacity;
+    public Game()
+    {
 
+    }
     public Game(int gameId, String gameName, String desc, int ratings, int capacity) {
         this.gameId = gameId;
         this.gameName = gameName;
