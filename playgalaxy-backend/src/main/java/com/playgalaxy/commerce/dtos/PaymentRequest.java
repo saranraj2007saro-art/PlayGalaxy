@@ -4,13 +4,19 @@ public class PaymentRequest {
 	
 	private String userId;
 	private String gameId;
-	private double amound;
+	private double amount;
 	
-	public PaymentRequest(String userId, String gameId, double amound) {
+	public PaymentRequest(String userId, String gameId, double amount) {
 		this.userId = userId;
 		this.gameId = gameId;
-		this.amound = amound;
+		this.amount = amount;
 	}
+	
+	public PaymentRequest() {
+	}
+	
+	
+	
 	public String getUserId() {
 		return userId;
 	}
@@ -24,10 +30,10 @@ public class PaymentRequest {
 		this.gameId = gameId;
 	}
 	public double getAmound() {
-		return amound;
+		return amount;
 	}
-	public void setAmound(double amound) {
-		this.amound = amound;
+	public void setAmound(double amount) {
+		this.amount = amount;
 	}
 	
 	

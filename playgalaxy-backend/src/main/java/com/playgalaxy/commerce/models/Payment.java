@@ -15,16 +15,43 @@ public class Payment {
 	private String status;
 	private String createdAt;
 	
+	private String orderId;
+	private String gatewayPaymentId;
+	
+	
+	public String getOrderId() {
+		return orderId;
+	}
+
+	public void setOrderId(String orderId) {
+		this.orderId = orderId;
+	}
+
+	public String getGatewayPaymentId() {
+		return gatewayPaymentId;
+	}
+
+	public void setGatewayPaymentId(String gatewayPaymentId) {
+		this.gatewayPaymentId = gatewayPaymentId;
+	}
+
+	
+	public Payment() {
+		
+	}
 	
 
-	public Payment(String paymentId, String userId, String gameId, double amount, String status,
-			String createdAt) {
+	public Payment(String paymentId, String userId, String gameId, double amount, String status, String createdAt,
+			String orderId, String gatewayPaymentId) {
+		super();
 		this.paymentId = paymentId;
 		this.userId = userId;
 		this.gameId = gameId;
 		this.amount = amount;
 		this.status = status;
 		this.createdAt = createdAt;
+		this.orderId = orderId;
+		this.gatewayPaymentId = gatewayPaymentId;
 	}
 
 	public String getPaymentId() {
