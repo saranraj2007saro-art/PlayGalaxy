@@ -9,5 +9,4 @@ public class PlaygalaxyBackendApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(PlaygalaxyBackendApplication.class, args);
 	}
-
 }
