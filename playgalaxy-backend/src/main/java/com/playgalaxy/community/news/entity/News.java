@@ -1,7 +1,8 @@
-package com.playgalaxy.community.news.controller.entity;
+package com.playgalaxy.community.news.entity;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+import java.util.UUID;
 
 @Document(collection="news")
 public class News {
@@ -16,7 +17,7 @@ public class News {
     }
 
     public News(String id, String title, String description, String category, String author) {
-        this.id = id;
+        this.id = UUID.randomUUID().toString();
         this.title = title;
         this.description = description;
         this.category = category;
