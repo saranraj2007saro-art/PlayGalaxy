@@ -1,23 +1,29 @@
 package com.playgalaxy.gameservice.service;
 
 import com.playgalaxy.gameservice.dto.Category;
-import java.util.ArrayList;
+import com.playgalaxy.gameservice.repository.CategoryRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.List;
+
+@Service
 public class CategoryService {
 
-    ArrayList<Category> list=new ArrayList<>();
-
-    public ArrayList<Category> getcategory() {
-        return list;
+    @Autowired
+    CategoryRepository categoryRepository;
+    public List<Category> getcategory() {
+        return categoryRepository.findAll();
     }
 
     public void addcategory(Category category)
     {
-        list.add(category);
+        categoryRepository.save(category);
     }
 
     public void removecategory(Category category)
     {
-        list.removeIf(c->c.getCat_id()==category.getCat_id());
+        categoryRepository.deleteById(category.getCat_id());
     }
 }

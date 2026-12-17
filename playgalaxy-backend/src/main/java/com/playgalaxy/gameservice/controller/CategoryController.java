@@ -2,21 +2,22 @@ package com.playgalaxy.gameservice.controller;
 
 import com.playgalaxy.gameservice.dto.Category;
 import com.playgalaxy.gameservice.service.CategoryService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api")
 public class CategoryController {
-    ArrayList<Category>list=new ArrayList<>();
-    CategoryService c1=new CategoryService();
 
+    @Autowired
+    CategoryService c1;
     @GetMapping("/getallcategory")
-    public ArrayList<Category> getCategory()
+    public List<Category> getCategory()
     {
-        list=c1.getcategory();
-        return list;
+        return c1.getcategory();
     }
 
     @PostMapping("/addCategory")

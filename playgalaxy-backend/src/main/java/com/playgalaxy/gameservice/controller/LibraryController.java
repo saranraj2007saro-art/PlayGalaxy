@@ -2,15 +2,17 @@ package com.playgalaxy.gameservice.controller;
 
 import com.playgalaxy.gameservice.dto.Library;
 import com.playgalaxy.gameservice.service.LibraryService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api")
 public class LibraryController {
-    ArrayList<Library> list=new ArrayList<>();
-    LibraryService libraryService=new LibraryService();
+    @Autowired
+    LibraryService libraryService;
 
     @PostMapping("/addmylibrary")
     public String addlib(@RequestBody Library library)
@@ -20,10 +22,9 @@ public class LibraryController {
     }
 
     @GetMapping("/getmylibrary")
-    public ArrayList<Library> getlib()
+    public List<Library> getlib()
     {
-        list=libraryService.getmylib();
-        return list;
+        return libraryService.getmylib();
     }
 
     @DeleteMapping("/deletelib")
