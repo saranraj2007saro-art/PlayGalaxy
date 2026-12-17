@@ -37,9 +37,7 @@ public class PaymentService {
         this.razorpayClient = razorpayClient;
     }
     
-    
-
-    // 1. Create Payment
+ 
     public PaymentResponse buyGame(String userId, String gameId, double amount) {
 
         int amountInPaise = (int) Math.round(amount * 100);
@@ -74,9 +72,7 @@ public class PaymentService {
         );
     }
 
-    
-    
-    // 2. Verify Payment
+  
     public String verifyPayment(PaymentVerifyRequest request) {
 
         Payment payment = payRepo.findById(request.getPaymentId())
@@ -103,8 +99,7 @@ public class PaymentService {
         return "Payment successful. Game purchased!";
     }
 
-    
-    // 3. Generate Signature
+
     private String generateSign(String message) {
 
         try {
