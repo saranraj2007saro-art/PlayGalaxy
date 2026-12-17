@@ -1,18 +1,19 @@
 package com.playgalaxy.commerce.repos;
 
-import java.util.Arrays;
 import java.util.List;
 
+import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
+import com.playgalaxy.commerce.models.Wishlist;
+
 @Repository
-public class WishlistRepo {
+public interface WishlistRepo extends MongoRepository<Wishlist,String>{
 	
-   public List<List<String>> viewWishlist(String userId){
-	   return Arrays.asList(
-			   Arrays.asList("ssvdfv","dfsdjnnvfjdn","42242460"),
-			   Arrays.asList("dcdnc","omdwm","562525")
-			   );
-			   
-   }
+	List<Wishlist> findByUserId(String userId);
+	
+	void deleteByUserIdAndGameId(String userId,String gameId);
+	
+	Wishlist findByUserIdAndGameId(String userId,String gameId);
+	
 }
