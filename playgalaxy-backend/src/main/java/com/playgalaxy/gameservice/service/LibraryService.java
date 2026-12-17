@@ -1,26 +1,31 @@
 package com.playgalaxy.gameservice.service;
 
 import com.playgalaxy.gameservice.dto.Library;
+import com.playgalaxy.gameservice.repository.LibraryRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class LibraryService {
-    ArrayList<Library> list=new ArrayList<>();
+    @Autowired
+    LibraryRepository libraryRepository;
+
     public void addMylib(Library library)
     {
-        list.add(library);
+        libraryRepository.save(library);
     }
 
-    public ArrayList<Library> getmylib()
+    public List<Library> getmylib()
     {
-        return list;
+        return libraryRepository.findAll();
     }
 
      public void removelib(Library library)
      {
-         list.removeIf(l->l.getLib_id()==library.getLib_id());
+         libraryRepository.deleteById(library.getLib_id());
      }
 
     }

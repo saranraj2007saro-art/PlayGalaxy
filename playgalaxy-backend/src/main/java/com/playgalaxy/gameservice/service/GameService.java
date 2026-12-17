@@ -1,23 +1,28 @@
 package com.playgalaxy.gameservice.service;
 
 import com.playgalaxy.gameservice.dto.Game;
+import com.playgalaxy.gameservice.repository.GameRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.List;
 
 
 @Service
 public class GameService {
-    ArrayList<Game> list = new ArrayList<>();
-    public ArrayList<Game> getGameDetails() {
-        return list;
+
+    @Autowired
+    GameRepository gameRepository;
+    public List<Game> getGameDetails() {
+        return gameRepository.findAll();
     }
     public void addGame(Game game)
     {
-        list.add(game);
+        gameRepository.save(game);
     }
     public void removeGame(Game game)
     {
-        list.removeIf(g -> g.getGameId() == game.getGameId());
+        gameRepository.deleteById(game.getGameId());
     }
 }
